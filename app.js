@@ -504,7 +504,7 @@ const STEPS = [
 ];
 $('tabs').innerHTML = STEPS.map((s, i) => `<button role="tab" data-i="${i}">${s.n}</button>`).join('');
 const acts = () => { $('acts').innerHTML = (STEPS[step].act || []).map((a, k) => `<button data-k="${k}">${typeof a[0] === 'function' ? a[0]() : a[0]}</button>`).join(''); };
-function show(i, first) { step = i; const s = STEPS[i]; stopRide(); $('no').textContent = `${i + 1} / ${STEPS.length} · Ön tasarım önerisi, onaylı proje değildir`; $('ttl').textContent = s.t; $('body').innerHTML = s.h(); acts();
+function show(i, first) { step = i; const s = STEPS[i]; stopRide(); $('no').innerHTML = `<b>${i + 1} / ${STEPS.length}</b> <span>Ön tasarım önerisi, onaylı proje değildir</span>`; $('ttl').textContent = s.t; $('body').innerHTML = s.h(); acts();
   [...$('tabs').children].forEach((b, k) => b.setAttribute('aria-selected', k === i));
   $('prev').disabled = !i; $('next').textContent = i === STEPS.length - 1 ? 'Başa dön' : 'Devam: ' + STEPS[i + 1].n; for (const m in PATH) PATH[m].g.visible = !!s.path; for (const p of LP) p.g.visible = !!s.loop; setMode(s.m); goTo(s.v, first); if (!first) $('panel').scrollTop = 0;
   if (s.near) { const h = train && (LS[s.near] - train.s) * train.dir; if (!train || h > 700 || h < -60) sendTrain(s.near); } }
