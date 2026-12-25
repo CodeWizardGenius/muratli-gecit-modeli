@@ -43,14 +43,14 @@ const cv = $('c');
 const renderer = new THREE.WebGLRenderer({canvas: cv, antialias: true, powerPreference: 'high-performance'});
 renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = .8;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-let ratio = Math.min(2, devicePixelRatio || 1); renderer.setPixelRatio(ratio);
+const PHONE = matchMedia('(pointer:coarse)').matches; let ratio = Math.min(PHONE ? 1.5 : 2, devicePixelRatio || 1); renderer.setPixelRatio(ratio);
 const scene = new THREE.Scene(); scene.fog = new THREE.Fog(new THREE.Color(0xCCE0EB), 1700, 6200);
 const camera = new THREE.PerspectiveCamera(42, 1, 1.5, 7000);
 const controls = new THREE.OrbitControls(camera, cv);
 controls.enableDamping = true; controls.maxPolarAngle = Math.PI * 0.48; controls.minDistance = 8; controls.maxDistance = 3000;
 scene.add(new THREE.HemisphereLight(C(0xCFE4F7), C(0x7C7A5C), 0.7));
 const SUN = new THREE.Vector3(-0.62, 0.62, 0.5).normalize();
-const sun = new THREE.DirectionalLight(C(0xFFE9C8), 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35;
+const sun = new THREE.DirectionalLight(C(0xFFE9C8), 2.5); sun.castShadow = true; sun.shadow.mapSize.set(PHONE ? 1024 : 2048, PHONE ? 1024 : 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.35;
 scene.add(sun, sun.target);
 { // gokyuzu
   const m = new THREE.ShaderMaterial({side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {s: {value: SUN}},
@@ -274,9 +274,10 @@ let HIT = 0;
   const NEAR = D.buildings.filter(b => hyp(b[1][0][0] + 330, b[1][0][1] - 60) < 330 || hyp(b[1][0][0] - 500, b[1][0][1] + 710) < 260);
   for (let k = 0; k < 60000 && t1.length < 3000; k++) { const b = (k % 2 ? NEAR : D.buildings)[rnd() * (k % 2 ? NEAR : D.buildings).length | 0][1][0], x = b[0] + (rnd() - .5) * 46, y = b[1] + (rnd() - .5) * 46; if (free(x, y) && hyp(x + 100, y) < 1250) { const s = .7 + rnd() * .75; (rnd() < .16 ? t2 : t1).push([x, y, 0, rnd() * 6, s, s * (.85 + rnd() * .4), gr[rnd() * 5 | 0]]); } }
   for (const [n, p] of D.water) for (const q of resample(p, 16)) if (rnd() < .7) { const x = q[0] + (rnd() < .5 ? 1 : -1) * (6 + rnd() * 4), y = q[1] + (rnd() - .5) * 8; if (free(x, y)) t1.push([x, y, 0, rnd() * 6, 1 + rnd() * .6, 1.1 + rnd() * .5, gr[rnd() * 5 | 0]]); }
-  const blob = (r, s) => { const q = new THREE.IcosahedronGeometry(r, 1), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .16 * Math.sin(p.getX(i) * 3.1 + s) * Math.cos(p.getZ(i) * 2.7 + p.getY(i) * 2 + s); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } q.computeVertexNormals(); return q; };
-  const leaf = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, flatShading: true});
-  inst(model([[cyl(.2, 2.4, 6, .14), 0, 1.2, 0, 0x8A7560], [blob(2.1, 1), 0, 3.9, 0, 0xFFFFFF], [blob(1.4, 4), 1.1, 3.2, .6, 0xE4EFD8], [blob(1.2, 7), -.9, 4.9, -.5, 0xFFFFF0]]), leaf, t1, scene);
+  const blob = (r, s, d = 1) => { const q = new THREE.IcosahedronGeometry(r, d), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .16 * Math.sin(p.getX(i) * 3.1 + s) * Math.cos(p.getZ(i) * 2.7 + p.getY(i) * 2 + s); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } q.computeVertexNormals(); return q; };
+  const leaf = new THREE.MeshStandardMaterial({vertexColors: true, roughness: 1, flatShading: true}), yakin = q => ['A', 'B', 'C'].some(k => hyp(q[0] - D.lc[k].xy[0], q[1] - D.lc[k].xy[1]) < 190);
+  inst(model([[cyl(.2, 2.4, 6, .14), 0, 1.2, 0, 0x8A7560], [blob(2.1, 1), 0, 3.9, 0, 0xFFFFFF], [blob(1.4, 4), 1.1, 3.2, .6, 0xE4EFD8], [blob(1.2, 7), -.9, 4.9, -.5, 0xFFFFF0]]), leaf, t1.filter(yakin), scene);
+  inst(model([[cyl(.2, 2.4, 3, .14), 0, 1.2, 0, 0x8A7560], [blob(2.4, 1, 0), 0, 3.9, 0, 0xFFFFFF], [blob(1.7, 4, 0), .7, 3.6, .3, 0xE4EFD8]]), leaf, t1.filter(q => !yakin(q)), scene); // uzaktakiler sade
   inst(model([[cyl(.18, 1.6, 6), 0, .8, 0, 0x8A7560], [cyl(1.25, 6.5, 8, .05), 0, 4.3, 0, 0xD6E6D0]]), leaf, t2, scene);
   const lamp = {now: [], plan: []}; for (const [hw, p] of D.roads) { if ((RANK[hw] || 0) < 4) continue; const w = RW[hw]; resample(p, 34).forEach((q, i, r) => { const t = tangent(r, i), sd = i % 2 ? 1 : -1, x = q[0] - t[1] * sd * (w / 2 + 1), y = q[1] + t[0] * sd * (w / 2 + 1); const e = [x, y, 0, Math.atan2(t[1], t[0]) + (sd > 0 ? 0 : Math.PI)]; lamp.now.push(e); if (!pip([x, y], UP.A.wide) && !pip([x, y], UP.B.wide) && hyp(x - RB.c[0], y - RB.c[1]) > RB.r + 3 && !Object.values(LN).some(v => lineD([x, y], v.pl) < v.w / 2 + 1) && !['A', 'B'].some(g => hyp(x - UP[g].center[0], y - UP[g].center[1]) < 160 && lineD([x, y], UP[g].main) < 7.5)) lamp.plan.push(e); }); }
   const lg = model([[cyl(.1, 8, 6, .07), 0, 4, 0, 0x7E868C], [[.09, .09, 2], 0, 8, .95, 0x7E868C], [[.32, .12, .8], 0, 7.95, 1.9, 0xF4F1E4]]); for (const m of ['now', 'plan']) inst(lg, paint({metalness: .3}), lamp[m].filter(e => railD(e) > 5), W[m]);
@@ -558,10 +559,11 @@ function draw() {
 }
 function size() { const w = cv.clientWidth, h = cv.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 const sizeObs = new ResizeObserver(size); sizeObs.observe(cv); size();
-let last = 0, slow = 0, lvl = 0, live = true;
+const LOWER = [() => { renderer.setPixelRatio(ratio = Math.min(ratio, 1)); size(); }, () => { sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }, () => { renderer.setPixelRatio(ratio = .75); size(); }, () => { sun.castShadow = false; }];
+let last = 0, slow = 0, live = true;
 function frame(now) {
-  if (!live) return; const real = Math.min(.1, (now - last) / 1000 || .016); last = now;
-  if (real > .045) { if (++slow > 50 && lvl < 3) { lvl++; slow = 0; if (lvl === 1) { ratio = 1; renderer.setPixelRatio(1); size(); } else if (lvl === 2) { sun.shadow.mapSize.set(1024, 1024); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } } else { ratio = .75; renderer.setPixelRatio(.75); size(); } } } else slow = Math.max(0, slow - 1);
+  if (!live) return; const gap = (now - last) / 1000 || .016, real = Math.min(.1, gap); last = now;
+  if (gap < .9) { slow = Math.max(0, slow + (gap > .045 ? gap : -gap)); if (slow > 2.5 && LOWER.length) { LOWER.shift()(); slow = 0; } } // .9 sn ustu: tarayici arka plan penceresini kisiyor, kalite dusurulmez
   if (playing) tick(real * (ride ? Math.min(speed, 2) : speed)); split += (splitTo - split) * (1 - Math.exp(-real * 2.6)); if (Math.abs(split - splitTo) < .002) split = splitTo;
   if (ride) rideCam(playing ? real * Math.min(speed, 2) : 0); else { if (fly) { fly.k = Math.min(1, fly.k + real / 2.4); const e = fly.k < .5 ? 4 * fly.k ** 3 : 1 - (-2 * fly.k + 2) ** 3 / 2; camera.position.lerpVectors(fly.p0, fly.p, e); controls.target.lerpVectors(fly.t0, fly.t, e); if (fly.k >= 1) fly = null; } controls.update(); }
   draw(); requestAnimationFrame(frame);
