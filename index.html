@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muratlı 3B geçit modeli</title>
+<meta name="description" content="Demiryolunun ikiye böldüğü Muratlı için alt geçit önerisi. Gerçek harita verisi üzerinde gezilebilen 3B model. Ön tasarım önerisidir, onaylı proje değildir.">
+<link rel="canonical" href="https://codewizardgenius.github.io/muratli-gecit-modeli/">
+<meta name="theme-color" content="#0a57a8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Muratlı 3B geçit modeli">
+<meta property="og:description" content="Demiryolunun ikiye böldüğü Muratlı için alt geçit önerisi. Gerçek harita verisi üzerinde gezilebilen 3B model. Ön tasarım önerisidir, onaylı proje değildir.">
+<meta property="og:url" content="https://codewizardgenius.github.io/muratli-gecit-modeli/">
+<meta property="og:image" content="https://codewizardgenius.github.io/muratli-gecit-modeli/onizleme.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="overpass-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="overpass.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101a26);--ink:light-dark(#14202e,#eaf0f6);--mut:light-dark(#4d5c6c,#a9b7c5);--line:light-dark(#d5dce3,#2b3a4a);--blue:light-dark(#0a57a8,#5aa5ee);--on:light-dark(#fff,#08131f);--red:light-dark(#c8242b,#ff6b66);--teal:light-dark(#067f8e,#35c9d9);--good:light-dark(#2c7a43,#5cc27a);--soft:light-dark(#edf2f7,#1a2735)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,system-ui,Arial,sans-serif;overflow-x:clip}
+button{font:600 15px/1.2 Overpass,system-ui,Arial,sans-serif;color:inherit;cursor:pointer;min-height:44px;padding:10px 14px;border:0;border-radius:6px;background:var(--soft)}
+button:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}button:disabled{opacity:.4;cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:24px">Bu sayfa 3B modeli göstermek için JavaScript kullanır. Tarayıcında JavaScript kapalı görünüyor.</p></noscript>
+<style>
+.app{display:grid;grid-template-columns:minmax(0,1fr) 410px;height:100vh;height:100dvh}
+.stage{position:relative;overflow:hidden;background:#c3d8e6;color:#14202e}#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;font-weight:600}
+.top,.bot{position:absolute;left:12px;display:flex;gap:8px;flex-wrap:wrap}.top{top:12px}.bot{bottom:12px}
+.top button,.bot button{background:rgba(255,255,255,.94);color:#14202e}#mode{display:flex;border-radius:6px;overflow:hidden}#mode button{border-radius:0}#mode button[aria-pressed=true]{background:#0a57a8;color:#fff}
+.tag{position:absolute;left:0;top:0;padding:5px 10px 4px;border-radius:4px;background:#0a57a8;color:#fff;font-weight:600;font-size:14px;line-height:1.25;white-space:nowrap;pointer-events:none}.tag.red{background:#c8242b}.tag.teal{background:#067f8e}
+.side{position:absolute;top:68px;padding:5px 10px 4px;border-radius:4px;font-weight:600;font-size:14px;color:#fff;pointer-events:none}#lN{left:12px;background:#c8242b}#lP{right:12px;background:#0a57a8}
+#handle{position:absolute;top:0;bottom:0;width:44px;min-height:0;margin-left:-22px;padding:0;border-radius:0;background:none;cursor:ew-resize;touch-action:none}#handle::before{content:"";position:absolute;left:20px;top:0;bottom:0;width:4px;background:#fff}#handle::after{content:"◂ ▸";position:absolute;left:0;top:50%;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:#fff;color:#14202e;display:grid;place-items:center;font-size:15px}
+#ride{position:absolute;left:12px;right:12px;bottom:68px;display:flex;align-items:center;gap:14px;width:fit-content;max-width:calc(100% - 24px);padding:10px 12px 10px 16px;border-radius:6px;background:#0a57a8;color:#fff}#ride b{display:block;font-size:18px;line-height:1.25}#ride span{font-size:14px;font-variant-numeric:tabular-nums}#ride button{background:#fff;color:#0a57a8}
+.attr{position:absolute;right:8px;bottom:6px;font-size:13px;color:#14202e;background:rgba(255,255,255,.8);padding:2px 6px;border-radius:3px}.attr a{color:inherit}
+</style>
+<div class="app">
+<div class="stage">
+<canvas id="c" aria-label="Muratlı merkezinin üç boyutlu modeli"></canvas>
+<div id="tags"></div><div class="side" id="lN" hidden>Bugün</div><div class="side" id="lP" hidden>Öneri</div>
+<button id="handle" aria-label="Bugün ile öneri arasındaki kaydırıcı" hidden></button>
+<div class="top"><div id="mode"><button data-m="now">Bugün</button><button data-m="cmp">Karşılaştır</button><button data-m="plan">Öneri</button></div></div>
+<div id="ride" hidden><div><b id="rideS"></b><span id="rideN"></span></div><button id="rideX">Sürüşü bitir</button></div>
+<div class="bot"><button id="play">Durdur</button><button id="spd">Hız 2×</button><button id="home" aria-label="Görünümü sıfırla">Sıfırla</button></div>
+<div class="attr">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></div>
+<div id="load">3B model hazırlanıyor…</div>
+</div>
+<style>
+.panel{display:flex;flex-direction:column;overflow-y:auto;background:var(--bg)}
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:8px 10px;position:sticky;top:0;background:var(--bg);z-index:1;border-bottom:1px solid var(--line)}#tabs button{min-height:44px;padding:6px 2px;font-size:14px;background:none;color:var(--mut)}#tabs button[aria-selected=true]{background:var(--blue);color:var(--on)}
+.step{padding:22px 24px 8px;flex:1}#no{font-size:14px;color:var(--mut)}h1{font-size:30px;line-height:1.12;font-weight:800;margin:4px 0 14px;text-wrap:balance}.step p{margin:0 0 14px}.cap{font-size:14px;color:var(--mut);line-height:1.4}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}.nums b{display:block;font-size:34px;line-height:1;font-weight:800;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}.nums span{display:block;font-size:14px;line-height:1.35;color:var(--mut);margin-top:6px}
+.bars{display:grid;gap:12px;margin:16px 0 10px}.bars div{display:grid;grid-template-columns:1fr auto;gap:3px 10px;align-items:end}.bars span{font-size:15px;line-height:1.25}.bars b{font-weight:800;font-size:18px;line-height:1;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:14px;background:var(--mut);border-radius:2px}.bars .hot i{background:var(--red)}.bars .good i{background:var(--good)}
+.way{list-style:none;counter-reset:w;padding:0;margin:0 0 16px;display:grid;gap:10px}.way li{counter-increment:w;padding-left:42px;position:relative;min-height:30px;display:flex;align-items:center;line-height:1.35}.way li::before{content:counter(w);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:4px;background:var(--teal);color:var(--on);display:grid;place-items:center;font-weight:800}
+.sect{width:100%;height:auto;display:block;border-radius:6px;color:#14202e}.sect .sky{fill:#d6e7f2}.sect .soil{fill:#b79a72}.sect .rd{fill:none;stroke:#4a4e54;stroke-width:5}.sect .deck{fill:#e9e4d8;stroke:#8a8577}.sect .trn>rect:first-child{fill:#c8242b}.sect .win{fill:#1c2733}.sect .dim path{fill:none;stroke:#14202e;stroke-width:1.2}.sect text{font:600 13px Overpass,Arial,sans-serif;fill:#14202e}
+#acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 18px}#acts button{color:var(--blue)}
+.nav{display:flex;gap:8px;padding:12px 24px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}#next{flex:1;background:var(--blue);color:var(--on)}
+details{border-top:1px solid var(--line);padding:0 24px}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}details p,details li{font-size:15px;line-height:1.5}details ul{padding-left:20px;margin:0 0 14px}details p{margin:0 0 12px}
+@media(max-width:860px){.app{display:block;height:auto}.stage{height:56vh;height:56dvh;min-height:340px;position:sticky;top:0;z-index:2}.panel{overflow:visible}#tabs{position:static}.nav{position:static}h1{font-size:26px}.top button,.bot button{padding:8px 11px;font-size:14px}.tag{font-size:13px}}
+</style>
+<aside class="panel" id="panel">
+<div id="tabs" role="tablist" aria-label="Anlatım adımları"></div>
+<section class="step"><div id="no"></div><h1 id="ttl"></h1><div id="body"></div></section>
+<div id="acts"></div>
+<div class="nav"><button id="prev">Geri</button><button id="next">Devam</button></div>
+<details><summary>Uygulama ayrıntıları</summary><ul>
+<li><b>Bariyer yönetimi, 0–6 ay:</b> kapanma süresi trene göre kısaltılır, manevralar 07.00–09.00 ve 16.30–19.00 dışına alınır. İnşaat gerekmez.</li>
+<li><b>Manevra sahası, 6–18 ay:</b> Seyitler veya Balabanlı’ya taşınır, merkezdeki ray sayısı azalır.</li>
+<li><b>B alt geçidi, 12–30 ay:</b> Rehber Sokak’taki ikinci geçit araçlara kapanır, yayalara açık kalır. Rehber Sokak ile Necati Çalışkan Caddesi üst kapaktan karşıya geçer.</li>
+<li><b>A alt geçidi, 24–42 ay:</b> önce yan yollar yapılır. Trafik inşaat boyunca buradan akar ve rayı geçici bariyerli geçitten geçer; binalara erişim de buradan sürer. Geçici şeritler haritada binalara değmeden sığıyor. İstiklal 38., 39. ve 74. sokaklar yan yola bağlanır. Tunca Sokak, 100. Yıl Caddesi ve Kaymakam Erol Okyay Caddesi bugünkü yerinde kalır. C bu sürede açık kalır.</li>
+<li><b>Komşu binalar:</b> hendeğin derin kısmına 8 m’den yakın 7 bina var. Bunlarda kazıdan önce temel incelemesi, kazı sırasında sürekli ölçüm gerekir. Hendek duvarı kazıdan önce, yerinde dökülen kazıklarla yapılır.</li>
+<li><b>Yan yollar:</b> hendek duvarı ile bina arasında en dar yerde 4,5 m kalır. Yol ile kaldırım orada aynı seviyede yapılır, böylece itfaiye aracı geçer. Su, kanalizasyon, doğalgaz ve elektrik hatları yan yolların altına alınır; yerleri önceden çıkarılmalıdır.</li>
+<li><b>Üst kapak:</b> yaklaşık 45 m’lik kapak tek parça görünür, ama tren yükünü taşıyan orta bölüm yol bölümlerinden derzle ayrılmalıdır. İçine aydınlatma ve kaçış işaretleri gerekir; duman ve havalandırma ihtiyacı proje aşamasında hesaplanır.</li>
+<li><b>Y kollu alt geçit neden yok:</b> Hasan Çelikkol yönüne ayrı bir rampa İnanlı yolunu kısaltır, ama köşedeki binalara dokunur.</li>
+<li><b>Yayalar:</b> her alt geçitte tek bir koridor bulunur: iki rampa, iki asansör, iki merdiven. Genişliği ray altında 4 m, rampalarda 2,4 m’dir. Ayrı bisiklet şeridi bu dar kesite sığmaz; bisikletli koridoru yayalarla paylaşır. İstasyondaki üst geçide asansör, Fatih tarafındaki yaya alt geçidine rampa, çatı ve kamera eklenir.</li>
+<li><b>Su:</b> dereler yakın, A’ya 159 m, C’ye 60 m. Alt geçitlere çift pompa, yedek jeneratör ve yeraltı suyu etüdü şarttır.</li></ul></details>
+<details><summary>Neler gerçek, neler tahmin?</summary><p>Bu sayfa bir ön tasarım önerisidir. TCDD, belediye veya başka bir kurumun onayladığı resmî bir proje değildir.</p><p>Yollar, raylar, geçitlerin yeri ve 4.768 binanın oturduğu alan OpenStreetMap verisidir. Kat sayıları, çatılar, cephe renkleri, ağaçlar ve lambalar temsilidir. C’nin ötesindeki yol basitleştirilmiştir.</p><p>Süre ve kuyruk rakamları 1.500 günlük simülasyondan gelir. Günde 8.000–14.000 araç ve 17–28 tren varsayılmıştır. Alt geçitli durumda rampaların ucundan dolaşma süresi de hesaba katılır; hemzemin geçitteki yavaşlama katılmaz. Sahnedeki trenler ve araçlar olayı göstermek içindir; bekleme sayıları bu sahneye aittir. Saha sayımı ve TCDD kayıtları olmadan bu rakamlar kesin değildir.</p><p>Hiçbir binanın yıkılmaması haritadaki bina sınırlarına göredir. Bu sınırlar 1–2 m yanılabilir; sonuç arazi ölçümü ve kadastro ile doğrulanmalıdır.</p></details>
+</aside>
+</div>
+<script src="three.min.js"></script>
+<script src="OrbitControls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
