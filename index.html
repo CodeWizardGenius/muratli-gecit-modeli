@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Barış Karapelit">
 <title>Muratlı 3B geçit modeli</title>
 <meta name="description" content="Demiryolunun ikiye böldüğü Muratlı için alt geçit önerisi. Gerçek harita verisi üzerinde gezilebilen 3B model. Ön tasarım önerisidir, onaylı proje değildir.">
 <link rel="canonical" href="https://codewizardgenius.github.io/muratli-gecit-modeli/">
@@ -63,7 +64,7 @@ button:focus-visible{outline:3px solid #ffc21a;outline-offset:2px}button:disable
 .way{list-style:none;counter-reset:w;padding:0;margin:0 0 16px;display:grid;gap:10px}.way li{counter-increment:w;padding-left:42px;position:relative;min-height:30px;display:flex;align-items:center;line-height:1.35}.way li::before{content:counter(w);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:4px;background:var(--teal);color:var(--on);display:grid;place-items:center;font-weight:800}
 .sect{width:100%;height:auto;display:block;border-radius:6px;color:#14202e}.sect .sky{fill:#d6e7f2}.sect .soil{fill:#b79a72}.sect .rd{fill:none;stroke:#4a4e54;stroke-width:5}.sect .deck{fill:#e9e4d8;stroke:#8a8577}.sect .trn>rect:first-child{fill:#c8242b}.sect .win{fill:#1c2733}.sect .dim path{fill:none;stroke:#14202e;stroke-width:1.2}.sect text{font:600 13px Overpass,Arial,sans-serif;fill:#14202e}
 #acts{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 18px}#acts button{color:var(--blue)}
-.nav{display:flex;gap:8px;padding:12px 24px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}#next{flex:1;background:var(--blue);color:var(--on)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px 24px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--bg)}.by{flex-basis:100%;margin:0;font-size:14px;line-height:1.3;text-align:center;color:var(--mut)}.by b{font-weight:600;color:var(--ink)}#next{flex:1;background:var(--blue);color:var(--on)}
 details{border-top:1px solid var(--line);padding:0 24px}summary{cursor:pointer;font-weight:600;min-height:48px;display:flex;align-items:center}details p,details li{font-size:15px;line-height:1.5}details ul{padding-left:20px;margin:0 0 14px}details p{margin:0 0 12px}
 @media(max-width:860px){.app{display:block;height:auto}.stage{height:56vh;height:56dvh;min-height:340px;position:sticky;top:0;z-index:2}.panel{overflow:visible}#tabs{position:static}.nav{position:static}h1{font-size:26px}.top button,.bot button{padding:8px 11px;font-size:14px}.tag{font-size:13px}}
 </style>
@@ -71,7 +72,7 @@ details{border-top:1px solid var(--line);padding:0 24px}summary{cursor:pointer;f
 <div id="tabs" role="tablist" aria-label="Anlatım adımları"></div>
 <section class="step"><div id="no"></div><h1 id="ttl"></h1><div id="body"></div></section>
 <div id="acts"></div>
-<div class="nav"><button id="prev">Geri</button><button id="next">Devam</button></div>
+<div class="nav"><button id="prev">Geri</button><button id="next">Devam</button><p class="by">Hazırlayan: <b>Barış Karapelit</b></p></div>
 <details><summary>Uygulama ayrıntıları</summary><ul>
 <li><b>Bariyer yönetimi, 0–6 ay:</b> kapanma süresi trene göre kısaltılır, manevralar 07.00–09.00 ve 16.30–19.00 dışına alınır. İnşaat gerekmez.</li>
 <li><b>Manevra sahası, 6–18 ay:</b> Seyitler veya Balabanlı’ya taşınır, merkezdeki ray sayısı azalır.</li>
