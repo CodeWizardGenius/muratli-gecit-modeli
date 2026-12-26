@@ -1,3 +1,5 @@
+/* Muratlı 3B geçit modeli — ön tasarım önerisi, onaylı proje değildir.
+   Hazırlayan: Barış Karapelit · Kod: MIT (LICENSE) · Harita verisi: © OpenStreetMap katkıcıları, ODbL */
 (async () => {
 'use strict';
 const $ = id => document.getElementById(id);
