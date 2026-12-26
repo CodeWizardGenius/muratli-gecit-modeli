@@ -1,21 +1,20 @@
-MIT License
+Tüm Hakları Saklıdır (All Rights Reserved)
 
 Copyright (c) 2026 Barış Karapelit
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Bu depodaki özgün kod, tasarım, metin ve proje görselleri (index.html, app.js,
+favicon.svg, onizleme.jpg, README.md ve bu dosya) telif hakkıyla korunmaktadır.
+Hak sahibinin yazılı izni olmadan kopyalanamaz, çoğaltılamaz, dağıtılamaz,
+değiştirilemez, türev eser üretilemez veya yeniden yayımlanamaz.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+Yapay zekâ ve otomatik kullanım yasağı:
+Bu eserin tamamı veya önemli bölümleri; yapay zekâ veya makine öğrenmesi
+modellerinin eğitimi, ince ayarı, değerlendirilmesi, çıkarımı veya içerik
+üretimi için kullanılamaz; otomatik araçlarla toplu olarak kopyalanamaz veya
+indirilemez. Metin ve veri madenciliği (TDM) hakları açıkça saklı tutulur.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+Kapsam dışı bileşenler:
+- site3d_data.json, OpenStreetMap katkıcılarına aittir ve Open Database License
+  (ODbL) 1.0 kapsamında paylaşılır: https://www.openstreetmap.org/copyright
+- three.js ve OrbitControls: MIT (three-LICENSE.txt)
+- Overpass yazı tipi: SIL Open Font License 1.1 (overpass-LICENSE.txt)

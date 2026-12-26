@@ -1,0 +1,36 @@
+# Muratlı 3B geçit modeli — yapay zekâ eğitimi ve otomatik kopyalamaya karşı robots politikası
+#
+# ÖNEMLİ: robots.txt yalnızca alan adının kökünde (https://<alan-adı>/robots.txt) okunur.
+# Site bir GitHub Pages proje sitesi (codewizardgenius.github.io/muratli-gecit-modeli/) olduğu
+# için bu dosya tek başına etkili değildir. Etkili olması için özel alan adı kullanılmalı ya da
+# codewizardgenius.github.io kök deposundaki robots.txt dosyasına bu kurallar
+# /muratli-gecit-modeli/ yolu için eklenmelidir.
+
+# Klasik arama motorları (Googlebot, Bingbot, Applebot) ve insan ziyaretçiler serbesttir.
+User-agent: *
+Allow: /
+
+# Yapay zekâ eğitimi, tarama ve yanıt (grounding) botları: izin yok.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: MistralAI-Training
+User-agent: Bytespider
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: meta-webindexer
+User-agent: Amzn-SearchBot
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
+User-agent: __usage_ai-training
+Disallow: /
