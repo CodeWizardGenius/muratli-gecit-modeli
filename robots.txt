@@ -2,9 +2,9 @@
 #
 # ÖNEMLİ: robots.txt yalnızca alan adının kökünde (https://<alan-adı>/robots.txt) okunur.
 # Site bir GitHub Pages proje sitesi (codewizardgenius.github.io/muratli-gecit-modeli/) olduğu
-# için bu dosya tek başına etkili değildir. Etkili olması için özel alan adı kullanılmalı ya da
-# codewizardgenius.github.io kök deposundaki robots.txt dosyasına bu kurallar
-# /muratli-gecit-modeli/ yolu için eklenmelidir.
+# için aynı kurallar CodeWizardGenius.github.io kök deposundaki robots.txt dosyasına
+# /muratli-gecit-modeli/ yolu için eklendi. Bu dosya özel alan adı veya kök site olarak
+# yayımlanırsa da doğrudan geçerlidir.
 
 # Klasik arama motorları (Googlebot, Bingbot, Applebot) ve insan ziyaretçiler serbesttir.
 User-agent: *

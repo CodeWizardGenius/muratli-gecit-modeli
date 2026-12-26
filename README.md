@@ -30,7 +30,7 @@ python3 -m http.server
 
 - Sayfada `robots: noai, noimageai`, `tdm-reservation: 1` ve Bingbot için `ai-training:disallow` / `ai-grounding:disallow` meta etiketleri bulunur.
 - Depodaki `robots.txt`, yapay zekâ eğitim/tarama/yanıt botlarını reddeder; klasik arama motorlarını ve insan ziyaretçileri serbest bırakır.
-- **Sınırlama:** `robots.txt` yalnızca alan adı kökünde okunur. Site `codewizardgenius.github.io/muratli-gecit-modeli/` alt yolunda yayımlandığı için bu depodaki `robots.txt` tek başına etkili değildir; etkili olması için özel alan adı kullanılmalı veya `codewizardgenius.github.io` kök deposundaki `robots.txt` dosyasına `/muratli-gecit-modeli/` için aynı kurallar eklenmelidir.
+- **Etkinleştirme:** `robots.txt` yalnızca alan adı kökünde okunur. Site `codewizardgenius.github.io/muratli-gecit-modeli/` alt yolunda yayımlandığı için aynı AI bot kuralları `CodeWizardGenius.github.io` kök deposundaki `robots.txt` dosyasına `/muratli-gecit-modeli/` yolu için eklendi. Bu depodaki `robots.txt` özel alan adı veya kök site olarak yayımlanırsa doğrudan geçerlidir.
 - Hiçbir teknik sinyal veya robots kuralı kopyalamayı kesin olarak engelleyemez; kuralları yok sayan botlar, kullanıcı tarafından sayfanın yapıştırılması veya ekran görüntüsü alınması mümkündür. Bu nedenle lisans, görünür kredi ve atıf katmanları korunur.
 - `noai`, `noimageai` ve `tdm-reservation` işaretleri bazı sağlayıcılar tarafından resmen belgelenmemiştir; bağlayıcı hukuki dayanak `LICENSE` dosyasındaki telif ve TDM kaydıdır.
 
